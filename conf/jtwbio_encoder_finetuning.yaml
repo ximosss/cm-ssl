@@ -1,0 +1,43 @@
+# Fair-comparison fine-tuning config for CM-SSL Encoder.
+# Uses the exact same training/optimizer/loss/head/normalization protocol as conf/config.yaml.
+defaults:
+  - _self_
+  - experiment: ???
+  - model: encoder
+
+data:
+  target_signal_length: 1250
+  num_patches: 10
+  patch_size: 125
+  split_ratios: [0.8, 0.1, 0.1]
+  split_seed: 42
+  batch_size: 256
+  num_workers: 4
+  normalization: "per_sample"
+  lead_index: 1
+
+model:
+  in_channels: 1
+
+training:
+  # "linear_probing" or "full_finetuning"
+  finetune_mode: "full_finetuning"
+  head_type: "mlp"
+  head_dropout: 0.0
+  regression_loss: "l1"
+  epochs: 512
+  optimizer:
+    lr: 1e-3
+    backbone_lr: 1e-5
+    weight_decay: 1e-4
+  scheduler:
+    type: "cosine"
+  early_stopping:
+    patience: 10
+
+results:
+  summary_file_path: "outputs/finetune_summary.csv"
+
+hydra:
+  run:
+    dir: outputs/${model.name}/${experiment.name}/seed_${data.split_seed}_${now:%Y-%m-%d_%H-%M-%S}

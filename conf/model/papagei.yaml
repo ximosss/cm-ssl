@@ -1,0 +1,10 @@
+name: papagei
+pretrained_model_path: "checkpoints/baselines/papagei/papagei_s.pt"
+in_channels: 1
+base_filters: 32
+kernel_size: 3
+stride: 2
+groups: 1
+n_block: 18
+n_classes: 512
+n_experts: 3

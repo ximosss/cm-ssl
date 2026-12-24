@@ -1,0 +1,3 @@
+name: encoder
+in_channels: 1
+pretrained_model_path: "checkpoints/encoder_joint_ppg_base/last.ckpt"

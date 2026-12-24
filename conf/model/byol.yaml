@@ -1,0 +1,11 @@
+name: byol
+pretrained_model_path: "checkpoints/baselines/byol/best_model.pth"
+in_channels: 1
+base_filters: 32
+kernel_size: 3
+stride: 2
+groups: 1
+n_block: 16
+hidden_dim: 512
+projection_dim: 512
+use_do: false

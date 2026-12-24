@@ -1,0 +1,11 @@
+name: simsiam
+pretrained_model_path: "checkpoints/baselines/simsiam/best_model.pth"
+in_channels: 1
+base_filters: 64
+kernel_size: 3
+stride: 2
+groups: 1
+n_block: 16
+hidden_dim: 2048
+projection_dim: 512
+use_do: false

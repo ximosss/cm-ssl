@@ -1,0 +1,30 @@
+
+name: "csn" 
+type: "multi-label classification" 
+num_outputs: 94
+
+heartlang_data_paths: 
+  train_sentences: ./data/csn/train_data.npy
+  train_in_chans: ./data/csn/train_data_in_chans.npy
+  train_in_times: ./data/csn/train_data_in_times.npy
+  train_labels: ./data/csn/train_labels.npy
+
+  val_sentences: ./data/csn/val_data.npy
+  val_in_chans: ./data/csn/val_data_in_chans.npy
+  val_in_times: ./data/csn/val_data_in_times.npy
+  val_labels: ./data/csn/val_labels.npy
+
+  test_sentences: ./data/csn/test_data.npy
+  test_in_chans: ./data/csn/test_data_in_chans.npy
+  test_in_times: ./data/csn/test_data_in_times.npy
+  test_labels: ./data/csn/test_labels.npy
+
+data_paths:
+  train_features: ./data/csn/train_features.npy
+  train_labels: ./data/csn/train_labels.npy
+  val_features: ./data/csn/val_features.npy
+  val_labels: ./data/csn/val_labels.npy
+  test_features: ./data/csn/test_features.npy
+  test_labels: ./data/csn/test_labels.npy
+
+prediction_output_path: "test_predictions.npz"

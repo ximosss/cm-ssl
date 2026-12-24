@@ -1,0 +1,29 @@
+seed: 42
+
+data:
+  path: data/pulsedb/train_ecg_ppg.npy
+  channel_idx: 1  # 0 -> ECG, 1 -> PPG
+  split_ratios: [0.9, 0.05, 0.05]
+  split_seed: 42
+  batch_size: 256
+  num_workers: 4
+
+model:
+  in_channels: 1
+  base_filters: 32
+  kernel_size: 3
+  stride: 2
+  n_block: 16
+  hidden_dim: 512
+  projection_dim: 512
+  use_do: false
+
+training:
+  logs_dir: logs/baselines/byol
+  checkpoints_dir: checkpoints/baselines/byol
+  epochs: 512
+  optimizer:
+    lr: 1e-4
+    weight_decay: 1e-5
+  early_stopping:
+    patience: 10

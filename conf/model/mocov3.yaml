@@ -1,0 +1,16 @@
+name: mocov3
+pretrained_model_path: "checkpoints/baselines/mocov3/best_model.pth"
+in_channels: 1
+seq_len: 1250
+vit:
+  patch_size: 125
+  embed_dim: 384
+  depth: 12
+  num_heads: 6
+  mlp_ratio: 4.0
+moco:
+  dim: 128
+  mlp_dim: 2048
+  T: 0.2
+  m_initial: 0.99
+  m_final: 1.0
